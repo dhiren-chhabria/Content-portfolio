@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhiren Chhabria - Digital Marketing Portfolio</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #8b5cf6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move 20s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .work-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .work-content {
+            padding: 1.5rem;
+        }
+
+        .work-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .work-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .work-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .work-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .work-link:hover {
+            gap: 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .contact-details h4 {
+            margin-bottom: 0.3rem;
+            color: var(--dark);
+        }
+
+        .contact-details p {
+            color: var(--gray);
+        }
+
+        .contact-details a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--gray);
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">DC</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Dhiren Chhabria</h1>
+            <p>Digital Marketing Strategist | Content Writer | Social Media Expert</p>
+            <p>Transforming brands through compelling content and data-driven marketing strategies</p>
+            <div class="cta-buttons">
+                <a href="#work" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">3+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Projects Completed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Brands Worked With</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-content">
+                <h3>Hi, I'm Dhiren! 👋</h3>
+                <p>I'm a passionate digital marketing professional with over 3 years of experience in content writing, social media marketing, and brand storytelling. I specialize in creating engaging content that resonates with audiences and drives measurable results.</p>
+                <p>My expertise spans across various industries including real estate, food &amp; beverage, manufacturing, and e-commerce. I've helped brands like Houzeo, Pizza on the Rocks, and Nexus Stainless establish their digital presence and connect with their target audiences.</p>
+                <p>Whether it's crafting compelling blog articles, creating viral social media content, or developing comprehensive digital marketing strategies, I bring creativity, data-driven insights, and a results-oriented approach to every project.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-icon">✍️</div>
+                    <div>Content Writing</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">📱</div>
+                    <div>Social Media</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">📊</div>
+                    <div>SEO Strategy</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🎯</div>
+                    <div>Brand Strategy</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">📈</div>
+                    <div>Analytics</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🎬</div>
+                    <div>Video Marketing</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="container">
+        <h2 class="section-title">My Work</h2>
+        <div class="tabs">
+            <button class="tab active" data-filter="all">All Projects</button>
+            <button class="tab" data-filter="blogs">Blog Articles</button>
+            <button class="tab" data-filter="social">Social Media</button>
+            <button class="tab" data-filter="websites">Website Content</button>
+            <button class="tab" data-filter="video">Video Projects</button>
+        </div>
+        <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p><a href="mailto:dhirenashokchhabria@gmail.com">dhirenashokchhabria@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p><a href="tel:+919619027525">+91 96190 27525</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>Mumbai, India</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/hungry.voyageurs" target="_blank" class="social-icon" title="Instagram">📷</a>
+                    <a href="mailto:dhirenashokchhabria@gmail.com" class="social-icon" title="Email">✉️</a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3 style="margin-bottom: 1.5rem;">Send Me a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Dhiren Chhabria. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Crafted with passion for digital excellence</p>
+    </footer>
+
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const projects = [
+            // Blog Articles
+            {
+                category: 'blogs',
+                tag: 'Blog Article',
+                title: 'Best Places to Live in Florida',
+                description: 'Comprehensive guide exploring the top cities and neighborhoods in Florida, covering lifestyle, affordability, and amenities.',
+                icon: '🏖️',
+                link: 'https://www.houzeo.com/best-places-to-live/florida/',
+                details: 'In-depth research article for Houzeo covering Florida real estate markets, cost of living analysis, and community features. Optimized for SEO with over 3,000 words of valuable content for homebuyers.'
+            },
+            {
+                category: 'blogs',
+                tag: 'Blog Article',
+                title: 'How to Buy a House Without a Realtor',
+                description: 'Step-by-step guide for buyers looking to navigate the home buying process independently and save on commission fees.',
+                icon: '🏡',
+                link: 'https://www.houzeo.com/blog/buy-a-house-without-a-realtor/',
+                details: 'Educational content piece providing actionable insights for DIY homebuyers. Includes market research, financial preparation tips, and legal considerations.'
+            },
+            {
+                category: 'blogs',
+                tag: 'Blog Article',
+                title: 'Selling a House in Florida',
+                description: 'Complete resource for Florida homeowners covering pricing strategies, market trends, and the selling process.',
+                icon: '💰',
+                link: 'https://www.houzeo.com/blog/selling-a-house-in-florida/',
+                details: 'Strategic content combining market data, legal requirements, and practical tips for sellers in the Florida real estate market.'
+            },
+            {
+                category: 'blogs',
+                tag: 'Blog Article',
+                title: 'For Sale By Owner Websites',
+                description: 'Comparison and review of top FSBO platforms, helping sellers choose the right tools for their property listing.',
+                icon: '🌐',
+                link: 'https://www.houzeo.com/blog/for-sale-by-owner-websites/',
+                details: 'Product comparison article analyzing features, pricing, and effectiveness of various FSBO platforms. Data-driven content with user insights and recommendations.'
+            },
+            {
+                category: 'blogs',
+                tag: 'Blog Article',
+                title: 'Cheapest Places to Live in Florida',
+                description: 'Budget-friendly guide to affordable Florida cities with quality of life analysis and cost breakdowns.',
+                icon: '💵',
+                link: 'https://www.houzeo.com/blog/cheapest-places-to-live-in-florida/',
+                details: 'Research-backed article targeting budget-conscious homebuyers. Includes cost of living comparisons, housing market data, and lifestyle considerations.'
+            },
+            // Social Media - Houzeo
+            {
+                category: 'social',
+                tag: 'Social Media - Houzeo',
+                title: 'Instagram Reel Campaign',
+                description: 'Engaging short-form video content for Houzeo real estate platform showcasing home buying tips and market insights.',
+                icon: '📱',
+                link: 'https://www.instagram.com/reel/DDqFBnzTrJZ/?igsh=dGhnMnR0b3d0MWJv',
+                details: 'Created viral-worthy content for real estate audience with focus on education and engagement. Optimized for Instagram algorithm with trending audio and hashtags.'
+            },
+            {
+                category: 'social',
+                tag: 'Social Media - Houzeo',
+                title: 'Real Estate Tips Post',
+                description: 'Educational carousel post breaking down complex real estate concepts into digestible content.',
+                icon: '🏘️',
+                link: 'https://www.instagram.com/p/DCmc0DWvNKG/?igsh=aDZqN3VtbXRja3lx',
+                details: 'Multi-slide Instagram post designed for maximum shareability. Strong visual hierarchy and clear call-to-action driving traffic to Houzeo platform.'
+            },
+            {
+                category: 'social',
+                tag: 'Social Media - Houzeo',
+                title: 'Market Update Reel',
+                description: 'Timely content covering current real estate market trends and buyer opportunities.',
+                icon: '📊',
+                link: 'https://www.instagram.com/reel/DCZJadRSauL/?igsh=bXM3dXo3aDE4NDF2',
+                details: 'Data visualization content making complex market statistics accessible and engaging for general audience.'
+            },
+            {
+                category: 'social',
+                tag: 'Social Media - Houzeo',
+                title: 'Home Buying Journey',
+                description: 'Storytelling reel following first-time homebuyer experience with Houzeo.',
+                icon: '🎬',
+                link: 'https://www.instagram.com/reel/DDCxj7VtRQK/?igsh=MWhweXd0b3RjOHRyNA==',
+                details: 'Emotional storytelling approach building brand connection and trust. Features customer testimonial-style content with authentic narrative.'
+            },
+            // Social Media - Pizza on the Rocks
+            {
+                category: 'social',
+                tag: 'Social Media - F&B',
+                title: 'Pizza on the Rocks Campaign',
+                description: 'Food photography and promotional content for premium pizza brand targeting young urban audiences.',
+                icon: '🍕',
+                link: 'https://www.instagram.com/reel/C0TfjotrUop/?igsh=MTZpZGt3MW9tanU4cQ==',
+                details: 'Appetizing visual content with strong brand personality. Created craveable content that drives foot traffic and online orders.'
+            },
+            {
+                category: 'social',
+                tag: 'Social Media - F&B',
+                title: 'Behind the Scenes',
+                description: 'Authentic kitchen content showcasing food preparation and quality ingredients.',
+                icon: '👨‍🍳',
+                link: 'https://www.instagram.com/reel/Cv2fZD2N92I/?igsh=YjA3OXo0dXQyZHBn',
+                details: 'Transparency-focused content building trust with audience. Highlights artisanal process and premium ingredients.'
+            },
+            // Personal Food Blog
+            {
+                category: 'social',
+                tag: 'Food Blogging',
+                title: 'Hungry Voyageurs',
+                description: 'Personal food blogging page featuring restaurant reviews, food photography, and culinary adventures across Mumbai.',
+                icon: '🍽️',
+                link: 'https://www.instagram.com/hungry.voyageurs',
+                details: 'Passion project demonstrating content creation skills, photography expertise, and community building. Features authentic reviews and stunning food visuals.'
+            },
+            // Website Content
+            {
+                category: 'websites',
+                tag: 'Website Content',
+                title: 'Nexus Stainless LLP',
+                description: 'Complete website content for industrial stainless steel manufacturer, including product descriptions and company messaging.',
+                icon: '🏭',
+                link: 'https://www.nexusstainless.com/',
+                details: 'B2B content strategy focusing on technical credibility and industry expertise. Clear value propositions and detailed product information for manufacturing sector.'
+            },
+            {
+                category: 'websites',
+                tag: 'Website Content',
+                title: 'Amardeep Steel Corporation',
+                description: 'Corporate website content for steel trading company emphasizing reliability and product quality.',
+                icon: '⚙️',
+                link: 'https://www.amardeepsteel.com/',
+                details: 'Professional B2B copywriting with focus on trust-building and industry authority. SEO-optimized content targeting industrial buyers.'
+            },
+            // Video Projects
+            {
+                category: 'video',
+                tag: 'Video Marketing',
+                title: 'Coca-Cola Marketing Campaign',
+                description: 'College assignment: Brand campaign video for Coca-Cola showcasing creative storytelling and video production skills.',
+                icon: '🎥',
+                videoFile: 'Cocacola_P3_V2.mp4',
+                details: 'Academic project demonstrating understanding of brand positioning, visual storytelling, and video editing. Created concept, script, and edited final production.'
+            },
+            {
+                category: 'video',
+                tag: 'Video Marketing',
+                title: 'Chhabria Animated Video',
+                description: 'College assignment: Animated promotional video showcasing motion graphics and animation capabilities.',
+                icon: '🎬',
+                videoFile: 'Chhabria_Animated_Video.mp4',
+                details: 'Motion graphics project highlighting technical skills in animation software. Demonstrates ability to create engaging visual content for brand communication.'
+            }
+        ];
+
+        const workGrid = document.getElementById('workGrid');
+        const tabs = document.querySelectorAll('.tab');
+        let currentFilter = 'all';
+
+        function renderProjects(filter = 'all') {
+            workGrid.innerHTML = '';
+            const filteredProjects = filter === 'all' 
+                ? projects 
+                : projects.filter(p => p.category === filter);
+
+            filteredProjects.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = 'work-card';
+                card.innerHTML = `
+                    <div class="work-image">
+                        <span style="position: relative; z-index: 2;">${project.icon}</span>
+                    </div>
+                    <div class="work-content">
+                        <span class="work-tag">${project.tag}</span>
+                        <h3 class="work-title">${project.title}</h3>
+                        <p class="work-description">${project.description}</p>
+                        <a href="#" class="work-link" onclick="openProject(${index}); return false;">
+                            View Details →
+                        </a>
+                    </div>
+                `;
+                workGrid.appendChild(card);
+            });
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const filter = tab.dataset.filter;
+                currentFilter = filter;
+                renderProjects(filter);
+            });
+        });
+
+        function openProject(index) {
+            const project = projects[index];
+            const modal = document.getElementById('projectModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            let content = `
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">${project.icon}</div>
+                    <span style="display: inline-block; padding: 0.5rem 1rem; background: rgba(37, 99, 235, 0.1); color: #2563eb; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">${project.tag}</span>
+                </div>
+                <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #0f172a;">${project.title}</h2>
+                <p style="color: #64748b; font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">${project.details}</p>
+            `;
+
+            if (project.videoFile) {
+                content += `
+                    <div class="video-container">
+                        <video controls>
+                            <source src="${project.videoFile}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                `;
+            }
+
+            if (project.link) {
+                content += `
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="${project.link}" target="_blank" class="btn btn-primary" style="display: inline-block;">
+                            View Live Project →
+                        </a>
+                    </div>
+                `;
+            }
+
+            modalBody.innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('active');
+            const videos = modal.querySelectorAll('video');
+            videos.forEach(video => video.pause());
+        }
+
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') {
+                closeModal();
+            }
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            const mailtoLink = `mailto:dhirenashokchhabria@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(message)}%0A%0AFrom: ${encodeURIComponent(email)}`;
+            window.location.href = mailtoLink;
+            
+            alert('Thank you for your message! Your email client will open shortly.');
+            document.getElementById('contactForm').reset();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        renderProjects();
+    </script>
+</body>
+</html>
